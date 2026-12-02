@@ -1,0 +1,11 @@
+data/raw/
+data/processed/
+.venv/
+db/
+db_*/
+*.sarif
+__pycache__/
+*.pyc
+.pytest_cache/
+/report/
+*.egg-info/

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codeverdict"
+version = "0.0.1"
+description = "AI-assisted verification of CodeQL alerts on C/C++ (FYP, NUST NBC, G9)"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scikit-learn", "joblib", "pyarrow", "pyyaml"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["codeverdict*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
