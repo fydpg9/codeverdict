@@ -9,11 +9,27 @@ import argparse
 import collections
 import json
 from pathlib import Path
+import zipfile
 
 import pandas as pd
 
 from codeverdict.data.masking import LEAK, mask_record
 from codeverdict.data.splits import split_families
+from codeverdict.data.juliet_labeller import parse_juliet_file
+
+CLASSES = {121, 122, 416, 476}
+
+
+def juliet_universe(db_dir):
+    """All Juliet test-case files CodeQL actually extracted (from each database's src.zip)."""
+    files = set()
+    for z in sorted(Path(db_dir).expanduser().glob("juliet_*/src.zip")):
+        with zipfile.ZipFile(z) as zf:
+            for name in zf.namelist():
+                info = parse_juliet_file(name)
+                if info and info["juliet_cwe"] in CLASSES:
+                    files.add("/" + name.lstrip("/"))
+    return sorted(files)
 
 
 def main(argv=None):
@@ -22,21 +38,37 @@ def main(argv=None):
     ap.add_argument("--out-parquet", default="data/processed/juliet_alerts.parquet")
     ap.add_argument("--out-splits", default="data/processed/splits_v1.json")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--db-dir", default="~/db")
+    ap.add_argument("--out-universe", default="data/processed/juliet_universe.json")
     args = ap.parse_args(argv)
 
     with open(args.inp, encoding="utf-8") as fh:
         recs = [json.loads(l) for l in fh if l.strip()]
     labelled = [r for r in recs if r["label"] is not None]
 
-    # Stratify: split families WITH false alerts and families WITHOUT separately,
-    # per class, so false alerts reach train/val/test where enough families exist.
+    # Universe = every Juliet family CodeQL extracted, with or without alerts,
+    # so the recall denominator includes bad functions CodeQL never flagged.
+    fam_class, fam_files = {}, collections.defaultdict(list)
+    for f in juliet_universe(args.db_dir):
+        info = parse_juliet_file(f)
+        fam_class[info["family"]] = info["juliet_cwe"]
+        fam_files[info["family"]].append(f)
+    missing = {r["family"] for r in labelled} - set(fam_class)
+    assert not missing, f"labelled families not in universe: {sorted(missing)[:5]}"
+
+    # Stratify: families WITH false alerts and WITHOUT are split separately, per class.
     has_false = collections.defaultdict(bool)
     for r in labelled:
         has_false[r["family"]] |= (r["label"] == 0)
     by_group = collections.defaultdict(set)
-    for r in labelled:
-        by_group[(r["juliet_cwe"], has_false[r["family"]])].add(r["family"])
+    for fam, cls in fam_class.items():
+        by_group[(cls, has_false[fam])].add(fam)
     fam_split = split_families(by_group, seed=args.seed)
+    with open(args.out_universe, "w", encoding="utf-8") as fh:
+        json.dump({fam: {"juliet_cwe": fam_class[fam], "split": fam_split[fam],
+                         "files": sorted(fam_files[fam])} for fam in fam_class}, fh, indent=1)
+    print(f"universe: {len(fam_class)} families, "
+          f"{sum(len(v) for v in fam_files.values())} files -> {args.out_universe}")
 
     rows = []
     for r in labelled:
