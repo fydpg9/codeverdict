@@ -1,0 +1,73 @@
+{
+  "system": "C (CodeQL + classical verifier, raw score >= 0.5)",
+  "verifier": "rf",
+  "split": "test",
+  "commit": "caa4afa",
+  "per_class": {
+    "121": {
+      "families": 14,
+      "alerts": 254,
+      "real_alerts": 254,
+      "false_alerts": 0,
+      "bad_functions": 922,
+      "bad_functions_with_real_alert": 210,
+      "test_cases": 584,
+      "test_cases_with_real_alert": 210,
+      "precision": 1.0,
+      "function_recall": 0.2278,
+      "testcase_recall": 0.3596
+    },
+    "122": {
+      "families": 16,
+      "alerts": 28,
+      "real_alerts": 28,
+      "false_alerts": 0,
+      "bad_functions": 1280,
+      "bad_functions_with_real_alert": 28,
+      "test_cases": 768,
+      "test_cases_with_real_alert": 28,
+      "precision": 1.0,
+      "function_recall": 0.0219,
+      "testcase_recall": 0.0365
+    },
+    "416": {
+      "families": 4,
+      "alerts": 14,
+      "real_alerts": 14,
+      "false_alerts": 0,
+      "bad_functions": 114,
+      "bad_functions_with_real_alert": 14,
+      "test_cases": 84,
+      "test_cases_with_real_alert": 14,
+      "precision": 1.0,
+      "function_recall": 0.1228,
+      "testcase_recall": 0.1667
+    },
+    "476": {
+      "families": 1,
+      "alerts": 27,
+      "real_alerts": 27,
+      "false_alerts": 0,
+      "bad_functions": 66,
+      "bad_functions_with_real_alert": 26,
+      "test_cases": 42,
+      "test_cases_with_real_alert": 26,
+      "precision": 1.0,
+      "function_recall": 0.3939,
+      "testcase_recall": 0.619
+    },
+    "all": {
+      "families": 35,
+      "alerts": 323,
+      "real_alerts": 323,
+      "false_alerts": 0,
+      "bad_functions": 2382,
+      "bad_functions_with_real_alert": 278,
+      "test_cases": 1478,
+      "test_cases_with_real_alert": 278,
+      "precision": 1.0,
+      "function_recall": 0.1167,
+      "testcase_recall": 0.1881
+    }
+  }
+}

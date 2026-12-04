@@ -1,0 +1,137 @@
+{
+  "A": {
+    "121": {
+      "families": 14,
+      "alerts": 356,
+      "real_alerts": 305,
+      "false_alerts": 51,
+      "bad_functions": 922,
+      "bad_functions_with_real_alert": 244,
+      "test_cases": 584,
+      "test_cases_with_real_alert": 244,
+      "precision": 0.8567,
+      "function_recall": 0.2646,
+      "testcase_recall": 0.4178
+    },
+    "122": {
+      "families": 16,
+      "alerts": 131,
+      "real_alerts": 70,
+      "false_alerts": 61,
+      "bad_functions": 1280,
+      "bad_functions_with_real_alert": 70,
+      "test_cases": 768,
+      "test_cases_with_real_alert": 70,
+      "precision": 0.5344,
+      "function_recall": 0.0547,
+      "testcase_recall": 0.0911
+    },
+    "416": {
+      "families": 4,
+      "alerts": 14,
+      "real_alerts": 14,
+      "false_alerts": 0,
+      "bad_functions": 114,
+      "bad_functions_with_real_alert": 14,
+      "test_cases": 84,
+      "test_cases_with_real_alert": 14,
+      "precision": 1.0,
+      "function_recall": 0.1228,
+      "testcase_recall": 0.1667
+    },
+    "476": {
+      "families": 1,
+      "alerts": 27,
+      "real_alerts": 27,
+      "false_alerts": 0,
+      "bad_functions": 66,
+      "bad_functions_with_real_alert": 26,
+      "test_cases": 42,
+      "test_cases_with_real_alert": 26,
+      "precision": 1.0,
+      "function_recall": 0.3939,
+      "testcase_recall": 0.619
+    },
+    "all": {
+      "families": 35,
+      "alerts": 528,
+      "real_alerts": 416,
+      "false_alerts": 112,
+      "bad_functions": 2382,
+      "bad_functions_with_real_alert": 354,
+      "test_cases": 1478,
+      "test_cases_with_real_alert": 354,
+      "precision": 0.7879,
+      "function_recall": 0.1486,
+      "testcase_recall": 0.2395
+    }
+  },
+  "C": {
+    "121": {
+      "families": 14,
+      "alerts": 254,
+      "real_alerts": 254,
+      "false_alerts": 0,
+      "bad_functions": 922,
+      "bad_functions_with_real_alert": 210,
+      "test_cases": 584,
+      "test_cases_with_real_alert": 210,
+      "precision": 1.0,
+      "function_recall": 0.2278,
+      "testcase_recall": 0.3596
+    },
+    "122": {
+      "families": 16,
+      "alerts": 28,
+      "real_alerts": 28,
+      "false_alerts": 0,
+      "bad_functions": 1280,
+      "bad_functions_with_real_alert": 28,
+      "test_cases": 768,
+      "test_cases_with_real_alert": 28,
+      "precision": 1.0,
+      "function_recall": 0.0219,
+      "testcase_recall": 0.0365
+    },
+    "416": {
+      "families": 4,
+      "alerts": 14,
+      "real_alerts": 14,
+      "false_alerts": 0,
+      "bad_functions": 114,
+      "bad_functions_with_real_alert": 14,
+      "test_cases": 84,
+      "test_cases_with_real_alert": 14,
+      "precision": 1.0,
+      "function_recall": 0.1228,
+      "testcase_recall": 0.1667
+    },
+    "476": {
+      "families": 1,
+      "alerts": 27,
+      "real_alerts": 27,
+      "false_alerts": 0,
+      "bad_functions": 66,
+      "bad_functions_with_real_alert": 26,
+      "test_cases": 42,
+      "test_cases_with_real_alert": 26,
+      "precision": 1.0,
+      "function_recall": 0.3939,
+      "testcase_recall": 0.619
+    },
+    "all": {
+      "families": 35,
+      "alerts": 323,
+      "real_alerts": 323,
+      "false_alerts": 0,
+      "bad_functions": 2382,
+      "bad_functions_with_real_alert": 278,
+      "test_cases": 1478,
+      "test_cases_with_real_alert": 278,
+      "precision": 1.0,
+      "function_recall": 0.1167,
+      "testcase_recall": 0.1881
+    }
+  },
+  "commit": "caa4afa"
+}

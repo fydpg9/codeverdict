@@ -3,7 +3,7 @@
   "split": "test",
   "codeql": "2.27.6",
   "query_set": "cpp-security-extended + 4 NULL queries (docs/decisions.md)",
-  "commit": "2222663",
+  "commit": "7320c7e",
   "per_class": {
     "121": {
       "families": 14,
@@ -58,6 +58,7 @@
       "testcase_recall": 0.619
     },
     "all": {
+      "families": 35,
       "alerts": 528,
       "real_alerts": 416,
       "false_alerts": 112,
@@ -65,7 +66,6 @@
       "bad_functions_with_real_alert": 354,
       "test_cases": 1478,
       "test_cases_with_real_alert": 354,
-      "families": 35,
       "precision": 0.7879,
       "function_recall": 0.1486,
       "testcase_recall": 0.2395
