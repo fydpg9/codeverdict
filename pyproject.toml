@@ -17,3 +17,6 @@ include = ["codeverdict*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[project.scripts]
+codeverdict = "codeverdict.cli:main"
