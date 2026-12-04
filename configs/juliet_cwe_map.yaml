@@ -1,0 +1,7 @@
+# Juliet folder CWE -> CodeQL CWE tags that count as a "match".
+# Decided 2026-12-04 from the tags of rules that fired in our SARIF (CodeQL 2.27.6).
+# Not accepted: 252/253 (missing-check-scanf), 467 (suspicious-sizeof), untagged quality rules.
+476: [476]
+416: [416]
+121: [119, 120, 121, 122, 131, 787, 805]
+122: [119, 120, 121, 122, 131, 787, 805]
