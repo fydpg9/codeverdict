@@ -1,0 +1,8 @@
+date (UTC): 2026-12-04 10:16
+os: Ubuntu 22.04.5 LTS | kernel: 6.6.87.2-microsoft-standard-WSL2
+cpu cores: 20 | ram: 15 GB
+codeql: CodeQL command-line toolchain release 2.27.6.
+gcc: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+ctags: Universal Ctags 5.9.0, Copyright (C) 2015 Universal Ctags Team
+python: Python 3.10.12
+git commit: da8bed9

@@ -2,14 +2,15 @@
 # Re-analyze every Juliet CodeQL database with the System A query set:
 # cpp-security-extended suite + 4 CodeQL NULL-dereference queries (see docs/decisions.md).
 set -euo pipefail
-OUT_DIR="$HOME/codeverdict/data/processed/sarif_A"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+DB_DIR="${CODEVERDICT_DB:-$HOME/db}"
+OUT_DIR="$ROOT/data/processed/sarif_A"
 mkdir -p "$OUT_DIR"
-QDIR=$(dirname "$(find "$HOME/tools/codeql/qlpacks/codeql/cpp-queries" -maxdepth 2 -name qlpack.yml | head -1)")
-EXTRA=("$QDIR/Critical/MissingNullTest.ql"
-       "$QDIR/Critical/InconsistentNullnessTesting.ql"
-       "$QDIR/Likely Bugs/InconsistentCheckReturnNull.ql"
-       "$QDIR/experimental/Likely Bugs/DerefNullResult.ql")
-for db in "$HOME"/db/juliet_*/; do
+EXTRA=("codeql/cpp-queries:Critical/MissingNullTest.ql"
+       "codeql/cpp-queries:Critical/InconsistentNullnessTesting.ql"
+       "codeql/cpp-queries:Likely Bugs/InconsistentCheckReturnNull.ql"
+       "codeql/cpp-queries:experimental/Likely Bugs/DerefNullResult.ql")
+for db in "$DB_DIR"/juliet_*/; do
   name=$(basename "$db")
   case "$name" in juliet_cwe369*) continue ;; esac
   echo "== $name"
