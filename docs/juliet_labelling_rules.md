@@ -20,4 +20,4 @@ Applied automatically by `codeverdict/data/juliet_labeller.py`.
   number), flow number, file.
 - **Known limitation:** labels are function-level. An alert in a bad function can point
   at a different line than Juliet's intended flaw and is still labelled real.
-  Rida's spot-check of 30 labels (Tue 8 Dec) measures this.
+  A manual spot-check of 30 labels measures this.

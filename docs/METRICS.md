@@ -1,4 +1,4 @@
-# Metric definitions (System A, mid defence)
+# Metric definitions
 
 All numbers are computed on the Juliet **test** families only (`split == "test"`),
 families assigned by `experiments/make_splits.py` (seed 42, 60/20/20, stratified by
