@@ -1,0 +1,151 @@
+{
+  "verifier": "rf",
+  "scores": "raw (not calibrated)",
+  "commit": "8913ee6",
+  "splits": {
+    "val": {
+      "n": 520,
+      "real": 398,
+      "ece": 0.0859,
+      "brier": 0.1148,
+      "share_scores_ge_0.99": 0.4731,
+      "bins": [
+        {
+          "low": 0.0,
+          "high": 0.1,
+          "count": 24,
+          "mean_confidence": 0.0865,
+          "accuracy": 0.0
+        },
+        {
+          "low": 0.1,
+          "high": 0.2,
+          "count": 10,
+          "mean_confidence": 0.1585,
+          "accuracy": 0.3
+        },
+        {
+          "low": 0.2,
+          "high": 0.3,
+          "count": 77,
+          "mean_confidence": 0.2735,
+          "accuracy": 0.4935
+        },
+        {
+          "low": 0.3,
+          "high": 0.4,
+          "count": 66,
+          "mean_confidence": 0.3289,
+          "accuracy": 0.6061
+        },
+        {
+          "low": 0.4,
+          "high": 0.5,
+          "count": 34,
+          "mean_confidence": 0.4328,
+          "accuracy": 0.4706
+        },
+        {
+          "low": 0.5,
+          "high": 0.6,
+          "count": 12,
+          "mean_confidence": 0.5882,
+          "accuracy": 0.5
+        },
+        {
+          "low": 0.6,
+          "high": 0.7,
+          "count": 4,
+          "mean_confidence": 0.6338,
+          "accuracy": 1.0
+        },
+        {
+          "low": 0.7,
+          "high": 0.8,
+          "count": 4,
+          "mean_confidence": 0.7099,
+          "accuracy": 0.5
+        },
+        {
+          "low": 0.9,
+          "high": 1.0,
+          "count": 289,
+          "mean_confidence": 0.9955,
+          "accuracy": 1.0
+        }
+      ]
+    },
+    "test": {
+      "n": 528,
+      "real": 416,
+      "ece": 0.0762,
+      "brier": 0.1049,
+      "share_scores_ge_0.99": 0.4848,
+      "bins": [
+        {
+          "low": 0.1,
+          "high": 0.2,
+          "count": 17,
+          "mean_confidence": 0.1889,
+          "accuracy": 0.0588
+        },
+        {
+          "low": 0.2,
+          "high": 0.3,
+          "count": 84,
+          "mean_confidence": 0.2697,
+          "accuracy": 0.4762
+        },
+        {
+          "low": 0.3,
+          "high": 0.4,
+          "count": 92,
+          "mean_confidence": 0.3468,
+          "accuracy": 0.5
+        },
+        {
+          "low": 0.4,
+          "high": 0.5,
+          "count": 12,
+          "mean_confidence": 0.4198,
+          "accuracy": 0.5
+        },
+        {
+          "low": 0.5,
+          "high": 0.6,
+          "count": 4,
+          "mean_confidence": 0.5295,
+          "accuracy": 1.0
+        },
+        {
+          "low": 0.6,
+          "high": 0.7,
+          "count": 1,
+          "mean_confidence": 0.6242,
+          "accuracy": 1.0
+        },
+        {
+          "low": 0.7,
+          "high": 0.8,
+          "count": 3,
+          "mean_confidence": 0.739,
+          "accuracy": 1.0
+        },
+        {
+          "low": 0.8,
+          "high": 0.9,
+          "count": 1,
+          "mean_confidence": 0.8841,
+          "accuracy": 1.0
+        },
+        {
+          "low": 0.9,
+          "high": 1.0,
+          "count": 314,
+          "mean_confidence": 0.9922,
+          "accuracy": 1.0
+        }
+      ]
+    }
+  }
+}
