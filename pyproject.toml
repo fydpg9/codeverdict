@@ -7,7 +7,7 @@ name = "codeverdict"
 version = "0.0.1"
 description = "AI-assisted verification of CodeQL alerts on C/C++ (FYP, NUST NBC, G9)"
 requires-python = ">=3.10"
-dependencies = ["numpy", "pandas", "scikit-learn", "joblib", "pyarrow", "pyyaml"]
+dependencies = ["numpy", "pandas", "scikit-learn", "joblib", "pyarrow", "pyyaml", "matplotlib"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
