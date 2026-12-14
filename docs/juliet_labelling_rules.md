@@ -21,3 +21,12 @@ Applied automatically by `codeverdict/data/juliet_labeller.py`.
 - **Known limitation:** labels are function-level. An alert in a bad function can point
   at a different line than Juliet's intended flaw and is still labelled real.
   A manual spot-check of 30 labels measures this.
+
+  
+## Spot-check (14 Dec 2026)
+30 random labelled alerts (seed 1; `spot_check_cards_seed1.txt`) were read against the source.
+- 29 labels correct, 1 debatable, 0 wrong. Sample: 26 real, 4 false.
+- The debatable case (CWE476 `null_check_after_deref_12`, line 28) is the known
+  function-level limitation: the alert is caused by the intended flaw (a needless NULL
+  check on line 30) but points at a different line.
+- Minor: for multi-line `typedef struct` definitions, the context shows only the closing line.

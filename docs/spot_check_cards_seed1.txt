@@ -1,0 +1,709 @@
+3190 alerts labelled -> /tmp/spot.jsonl
+  CWE 121: real=1025 false=346 left_out=37
+  CWE 122: real=719 false=366 left_out=237
+  CWE 416: real=105 false=0 left_out=54
+  CWE 476: real=269 false=32 left_out=0
+  reasons: {'bad_function_cwe_match': 2118, 'cwe_mismatch': 280, 'good_function_cwe_match': 744, 'not_bad_or_good_function': 48}
+
+[LABEL 1 | bad_function_cwe_match | family CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_ncpy]
+== juliet_cwe121_s03-00200 | cpp/overflow-buffer | CWE [119, 121, 122, 126] | CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_ncpy_11.c:40
+   This 'strncpy' operation may access 99 bytes but the [destination buffer](1) is only 50 bytes.
+   function: CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_ncpy_11_bad [23-44]  context_ok=True
+      23 | void CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_ncpy_11_bad()
+      24 | {
+      25 |     char * data;
+      26 |     char * dataBadBuffer = (char *)ALLOCA(50*sizeof(char));
+      27 |     char * dataGoodBuffer = (char *)ALLOCA(100*sizeof(char));
+      28 |     if(globalReturnsTrue())
+      29 |     {
+      30 |         /* FLAW: Set a pointer to a "small" buffer. This buffer will be used in the sinks as a destination
+      31 |          * buffer in various memory copying functions using a "large" source buffer. */
+      32 |         data = dataBadBuffer;
+      33 |         data[0] = '\0'; /* null terminate */
+      34 |     }
+      35 |     {
+      36 |         char source[100];
+      37 |         memset(source, 'C', 100-1); /* fill with 'C's */
+      38 |         source[100-1] = '\0'; /* null terminate */
+      39 |         /* POTENTIAL FLAW: Possible buffer overflow if the size of data is less than the length of source */
+>>    40 |         strncpy(data, source, 100-1);
+      41 |         data[100-1] = '\0'; /* Ensure the destination buffer is null terminated */
+      42 |         printLine(data);
+      43 |     }
+      44 | }
+   def ALLOCA: #define ALLOCA _alloca
+
+[LABEL 0 | good_function_cwe_match | family CWE122_Heap_Based_Buffer_Overflow__c_CWE806_char_ncpy]
+== juliet_cwe122_s09-00089 | cpp/bad-strncpy-size | CWE [119, 251, 676] | CWE122_Heap_Based_Buffer_Overflow__c_CWE806_char_ncpy_65b.c:45
+   Potentially unsafe call to strncpy; third argument should be size of destination.
+   function: CWE122_Heap_Based_Buffer_Overflow__c_CWE806_char_ncpy_65b_goodG2BSink [40-50]  context_ok=True
+      40 | void CWE122_Heap_Based_Buffer_Overflow__c_CWE806_char_ncpy_65b_goodG2BSink(char * data)
+      41 | {
+      42 |     {
+      43 |         char dest[50] = "";
+      44 |         /* POTENTIAL FLAW: Possible buffer overflow if data is larger than dest */
+>>    45 |         strncpy(dest, data, strlen(data));
+      46 |         dest[50-1] = '\0'; /* Ensure the destination buffer is null terminated */
+      47 |         printLine(data);
+      48 |         free(data);
+      49 |     }
+      50 | }
+
+[LABEL 1 | bad_function_cwe_match | family CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_ncpy]
+== juliet_cwe121_s02-00104 | cpp/bad-strncpy-size | CWE [119, 251, 676] | CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_ncpy_73b.cpp:42
+   Potentially unsafe call to strncpy; third argument should be size of destination.
+   function: badSink [34-45]  context_ok=True
+      34 | void badSink(list<char *> dataList)
+      35 | {
+      36 |     /* copy data out of dataList */
+      37 |     char * data = dataList.back();
+      38 |     {
+      39 |         char source[10+1] = SRC_STRING;
+      40 |         /* Copy length + 1 to include NUL terminator from source */
+      41 |         /* POTENTIAL FLAW: data may not have enough space to hold source */
+>>    42 |         strncpy(data, source, strlen(source) + 1);
+      43 |         printLine(data);
+      44 |     }
+      45 | }
+   def SRC_STRING: #define SRC_STRING "AAAAAAAAAA"
+
+[LABEL 0 | good_function_cwe_match | family CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_ncpy]
+== juliet_cwe121_s06-00101 | cpp/bad-strncpy-size | CWE [119, 251, 676] | CWE121_Stack_Based_Buffer_Overflow__CWE806_char_alloca_ncpy_74b.cpp:53
+   Potentially unsafe call to strncpy; third argument should be size of destination.
+   function: goodG2BSink [47-57]  context_ok=True
+      47 | void goodG2BSink(map<int, char *> dataMap)
+      48 | {
+      49 |     char * data = dataMap[2];
+      50 |     {
+      51 |         char dest[50] = "";
+      52 |         /* POTENTIAL FLAW: Possible buffer overflow if data is larger than dest */
+>>    53 |         strncpy(dest, data, strlen(data));
+      54 |         dest[50-1] = '\0'; /* Ensure the destination buffer is null terminated */
+      55 |         printLine(data);
+      56 |     }
+      57 | }
+
+[LABEL 1 | bad_function_cwe_match | family CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_memcpy]
+== juliet_cwe121_s03-00132 | cpp/overflow-buffer | CWE [119, 121, 122, 126] | CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_memcpy_14.c:40
+   This 'memcpy' operation accesses 100 bytes but the [destination buffer](1) is only 50 bytes.
+   function: CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_memcpy_14_bad [23-44]  context_ok=True
+      23 | void CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_memcpy_14_bad()
+      24 | {
+      25 |     char * data;
+      26 |     char * dataBadBuffer = (char *)ALLOCA(50*sizeof(char));
+      27 |     char * dataGoodBuffer = (char *)ALLOCA(100*sizeof(char));
+      28 |     if(globalFive==5)
+      29 |     {
+      30 |         /* FLAW: Set a pointer to a "small" buffer. This buffer will be used in the sinks as a destination
+      31 |          * buffer in various memory copying functions using a "large" source buffer. */
+      32 |         data = dataBadBuffer;
+      33 |         data[0] = '\0'; /* null terminate */
+      34 |     }
+      35 |     {
+      36 |         char source[100];
+      37 |         memset(source, 'C', 100-1); /* fill with 'C's */
+      38 |         source[100-1] = '\0'; /* null terminate */
+      39 |         /* POTENTIAL FLAW: Possible buffer overflow if the size of data is less than the length of source */
+>>    40 |         memcpy(data, source, 100*sizeof(char));
+      41 |         data[100-1] = '\0'; /* Ensure the destination buffer is null terminated */
+      42 |         printLine(data);
+      43 |     }
+      44 | }
+   def ALLOCA: #define ALLOCA _alloca
+
+[LABEL 1 | bad_function_cwe_match | family CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_loop]
+== juliet_cwe122_s07-00022 | cpp/overflow-buffer | CWE [119, 121, 122, 126] | CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_loop_18.c:43
+   This array indexing operation accesses byte offset 99 but the [array](1) is only 50 bytes.
+   function: CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_loop_18_bad [23-47]  context_ok=True
+      23 | void CWE122_Heap_Based_Buffer_Overflow__c_CWE805_char_loop_18_bad()
+      24 | {
+      25 |     char * data;
+      26 |     data = NULL;
+      27 |     goto source;
+      28 | source:
+      29 |     /* FLAW: Allocate and point data to a small buffer that is smaller than the large buffer used in the sinks */
+      30 |     data = (char *)malloc(50*sizeof(char));
+      31 |     if (data == NULL) {exit(-1);}
+      32 |     data[0] = '\0'; /* null terminate */
+      33 |     {
+      34 |         size_t i;
+      35 |         char source[100];
+      36 |         memset(source, 'C', 100-1); /* fill with 'C's */
+      37 |         source[100-1] = '\0'; /* null terminate */
+      38 |         /* POTENTIAL FLAW: Possible buffer overflow if source is larger than data */
+      39 |         for (i = 0; i < 100; i++)
+      40 |         {
+      41 |             data[i] = source[i];
+      42 |         }
+>>    43 |         data[100-1] = '\0'; /* Ensure the destination buffer is null terminated */
+      44 |         printLine(data);
+      45 |         free(data);
+      46 |     }
+      47 | }
+
+[LABEL 0 | good_function_cwe_match | family CWE122_Heap_Based_Buffer_Overflow__cpp_src_char_cat]
+== juliet_cwe122_s05-00103 | cpp/unsafe-strcat | CWE [120, 251, 676] | CWE122_Heap_Based_Buffer_Overflow__cpp_src_char_cat_02.cpp:68
+   Always check the size of the source buffer when using strcat.
+   function: goodG2B1 [50-72]  context_ok=True
+      50 | static void goodG2B1()
+      51 | {
+      52 |     char * data;
+      53 |     data = new char[100];
+      54 |     if(0)
+      55 |     {
+      56 |         /* INCIDENTAL: CWE 561 Dead Code, the code below will never run */
+      57 |         printLine("Benign, fixed string");
+      58 |     }
+      59 |     else
+      60 |     {
+      61 |         /* FIX: Initialize data as a small buffer that as small or smaller than the small buffer used in the sink */
+      62 |         memset(data, 'A', 50-1); /* fill with 'A's */
+      63 |         data[50-1] = '\0'; /* null terminate */
+      64 |     }
+      65 |     {
+      66 |         char dest[50] = "";
+      67 |         /* POTENTIAL FLAW: Possible buffer overflow if data is larger than sizeof(dest)-strlen(dest)*/
+>>    68 |         strcat(dest, data);
+      69 |         printLine(data);
+      70 |         delete [] data;
+      71 |     }
+      72 | }
+
+[LABEL 1 | bad_function_cwe_match | family CWE122_Heap_Based_Buffer_Overflow__cpp_src_char_cat]
+== juliet_cwe122_s05-00196 | cpp/unsafe-strcat | CWE [120, 251, 676] | CWE122_Heap_Based_Buffer_Overflow__cpp_src_char_cat_68b.cpp:37
+   Always check the size of the source buffer when using strcat.
+   function: badSink [31-41]  context_ok=True
+      31 | void badSink()
+      32 | {
+      33 |     char * data = CWE122_Heap_Based_Buffer_Overflow__cpp_src_char_cat_68_badData;
+      34 |     {
+      35 |         char dest[50] = "";
+      36 |         /* POTENTIAL FLAW: Possible buffer overflow if data is larger than sizeof(dest)-strlen(dest)*/
+>>    37 |         strcat(dest, data);
+      38 |         printLine(data);
+      39 |         delete [] data;
+      40 |     }
+      41 | }
+
+[LABEL 1 | bad_function_cwe_match | family CWE476_NULL_Pointer_Dereference__int64_t]
+== juliet_cwe476-00107 | cpp/missing-null-test | CWE [476] | CWE476_NULL_Pointer_Dereference__int64_t_02.c:35
+   Value may be null; it should be checked before dereferencing.
+   function: CWE476_NULL_Pointer_Dereference__int64_t_02_bad [24-37]  context_ok=True
+      24 | void CWE476_NULL_Pointer_Dereference__int64_t_02_bad()
+      25 | {
+      26 |     int64_t * data;
+      27 |     if(1)
+      28 |     {
+      29 |         /* POTENTIAL FLAW: Set data to NULL */
+      30 |         data = NULL;
+      31 |     }
+      32 |     if(1)
+      33 |     {
+      34 |         /* POTENTIAL FLAW: Attempt to use data, which may be NULL */
+>>    35 |         printLongLongLine(*data);
+      36 |     }
+      37 | }
+
+[LABEL 1 | bad_function_cwe_match | family CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_char_ncpy]
+== juliet_cwe122_s02-00068 | cpp/overflow-buffer | CWE [119, 121, 122, 126] | CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_char_ncpy_03.cpp:41
+   This 'strncpy' operation may access 99 bytes but the [destination buffer](1) is only 50 bytes.
+   function: bad [26-46]  context_ok=True
+      26 | void bad()
+      27 | {
+      28 |     char * data;
+      29 |     data = NULL;
+      30 |     if(5==5)
+      31 |     {
+      32 |         /* FLAW: Allocate using new[] and point data to a small buffer that is smaller than the large buffer used in the sinks */
+      33 |         data = new char[50];
+      34 |         data[0] = '\0'; /* null terminate */
+      35 |     }
+      36 |     {
+      37 |         char source[100];
+      38 |         memset(source, 'C', 100-1); /* fill with 'C's */
+      39 |         source[100-1] = '\0'; /* null terminate */
+      40 |         /* POTENTIAL FLAW: Possible buffer overflow if source is larger than data */
+>>    41 |         strncpy(data, source, 100-1);
+      42 |         data[100-1] = '\0'; /* Ensure the destination buffer is null terminated */
+      43 |         printLine(data);
+      44 |         delete [] data;
+      45 |     }
+      46 | }
+
+[LABEL 1 | bad_function_cwe_match | family CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memmove]
+== juliet_cwe121_s04-00150 | cpp/overflow-buffer | CWE [119, 121, 122, 126] | CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memmove_07.c:41
+   This 'memmove' operation accesses 400 bytes but the [destination buffer](1) is only 200 bytes.
+   function: CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memmove_07_bad [27-44]  context_ok=True
+      27 | void CWE121_Stack_Based_Buffer_Overflow__CWE805_int_declare_memmove_07_bad()
+      28 | {
+      29 |     int * data;
+      30 |     int dataBadBuffer[50];
+      31 |     int dataGoodBuffer[100];
+      32 |     if(staticFive==5)
+      33 |     {
+      34 |         /* FLAW: Set a pointer to a "small" buffer. This buffer will be used in the sinks as a destination
+      35 |          * buffer in various memory copying functions using a "large" source buffer. */
+      36 |         data = dataBadBuffer;
+      37 |     }
+      38 |     {
+      39 |         int source[100] = {0}; /* fill with 0's */
+      40 |         /* POTENTIAL FLAW: Possible buffer overflow if data < 100 */
+>>    41 |         memmove(data, source, 100*sizeof(int));
+      42 |         printIntLine(data[0]);
+      43 |     }
+      44 | }
+
+[LABEL 1 | bad_function_cwe_match | family CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_ncpy]
+== juliet_cwe121_s03-00034 | cpp/badly-bounded-write | CWE [120, 787, 805] | CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_ncpy_18.c:39
+   This 'call to strncpy' operation is limited to 99 bytes but the destination is only 50 bytes.
+   function: CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_ncpy_18_bad [23-43]  context_ok=True
+      23 | void CWE121_Stack_Based_Buffer_Overflow__CWE805_char_alloca_ncpy_18_bad()
+      24 | {
+      25 |     char * data;
+      26 |     char * dataBadBuffer = (char *)ALLOCA(50*sizeof(char));
+      27 |     char * dataGoodBuffer = (char *)ALLOCA(100*sizeof(char));
+      28 |     goto source;
+      29 | source:
+      30 |     /* FLAW: Set a pointer to a "small" buffer. This buffer will be used in the sinks as a destination
+      31 |      * buffer in various memory copying functions using a "large" source buffer. */
+      32 |     data = dataBadBuffer;
+      33 |     data[0] = '\0'; /* null terminate */
+      34 |     {
+      35 |         char source[100];
+      36 |         memset(source, 'C', 100-1); /* fill with 'C's */
+      37 |         source[100-1] = '\0'; /* null terminate */
+      38 |         /* POTENTIAL FLAW: Possible buffer overflow if the size of data is less than the length of source */
+>>    39 |         strncpy(data, source, 100-1);
+      40 |         data[100-1] = '\0'; /* Ensure the destination buffer is null terminated */
+      41 |         printLine(data);
+      42 |     }
+      43 | }
+   def ALLOCA: #define ALLOCA _alloca
+
+[LABEL 1 | bad_function_cwe_match | family CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove]
+== juliet_cwe122_s06-00053 | cpp/suspicious-allocation-size | CWE [122, 131] | CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_84_bad.cpp:27
+   Allocated memory (10 bytes) is not a multiple of the size of 'int' (4 bytes).
+   function: CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_84_bad [23-29]  context_ok=True
+      23 | CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_84_bad::CWE122_Heap_Based_Buffer_Overflow__CWE131_memmove_84_bad(int * dataCopy)
+      24 | {
+      25 |     data = dataCopy;
+      26 |     /* FLAW: Allocate memory without using sizeof(int) */
+>>    27 |     data = (int *)malloc(10);
+      28 |     if (data == NULL) {exit(-1);}
+      29 | }
+
+[LABEL 1 | bad_function_cwe_match | family CWE121_Stack_Based_Buffer_Overflow__CWE131_memmove]
+== juliet_cwe121_s01-00116 | cpp/suspicious-allocation-size | CWE [122, 131] | CWE121_Stack_Based_Buffer_Overflow__CWE131_memmove_31.c:26
+   Allocated memory (10 bytes) is not a multiple of the size of 'int' (4 bytes).
+   function: CWE121_Stack_Based_Buffer_Overflow__CWE131_memmove_31_bad [21-37]  context_ok=True
+      21 | void CWE121_Stack_Based_Buffer_Overflow__CWE131_memmove_31_bad()
+      22 | {
+      23 |     int * data;
+      24 |     data = NULL;
+      25 |     /* FLAW: Allocate memory without using sizeof(int) */
+>>    26 |     data = (int *)ALLOCA(10);
+      27 |     {
+      28 |         int * dataCopy = data;
+      29 |         int * data = dataCopy;
+      30 |         {
+      31 |             int source[10] = {0};
+      32 |             /* POTENTIAL FLAW: Possible buffer overflow if data was not allocated correctly in the source */
+      33 |             memmove(data, source, 10*sizeof(int));
+      34 |             printIntLine(data[0]);
+      35 |         }
+      36 |     }
+      37 | }
+   def ALLOCA: #define ALLOCA _alloca
+
+[LABEL 1 | bad_function_cwe_match | family CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_class_memmove]
+== juliet_cwe122_s03-00013 | cpp/overflow-buffer | CWE [119, 121, 122, 126] | CWE122_Heap_Based_Buffer_Overflow__cpp_CWE805_class_memmove_16.cpp:46
+   This 'memmove' operation accesses 800 bytes but the [destination buffer](1) is only 400 bytes.
+   function: bad [24-50]  context_ok=True
+      24 | void bad()
+      25 | {
+      26 |     TwoIntsClass * data;
+      27 |     data = NULL;
+      28 |     while(1)
+      29 |     {
+      30 |         /* FLAW: Allocate using new[] and point data to a small buffer that is smaller than the large buffer used in the sinks */
+      31 |         data = new TwoIntsClass[50];
+      32 |         break;
+      33 |     }
+      34 |     {
+      35 |         TwoIntsClass source[100];
+      36 |         {
+      37 |             size_t i;
+      38 |             /* Initialize array */
+      39 |             for (i = 0; i < 100; i++)
+      40 |             {
+      41 |                 source[i].intOne = 0;
+      42 |                 source[i].intTwo = 0;
+      43 |             }
+      44 |         }
+      45 |         /* POTENTIAL FLAW: Possible buffer overflow if data < 100 */
+>>    46 |         memmove(data, source, 100*sizeof(TwoIntsClass));
+      47 |         printIntLine(data[0].intOne);
+      48 |         delete [] data;
+      49 |     }
+      50 | }
+
+[LABEL 1 | bad_function_cwe_match | family CWE122_Heap_Based_Buffer_Overflow__CWE131_loop]
+== juliet_cwe122_s05-00034 | cpp/suspicious-allocation-size | CWE [122, 131] | CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_64a.c:29
+   Allocated memory (10 bytes) is not a multiple of the size of 'int' (4 bytes).
+   function: CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_64_bad [24-32]  context_ok=True
+      24 | void CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_64_bad()
+      25 | {
+      26 |     int * data;
+      27 |     data = NULL;
+      28 |     /* FLAW: Allocate memory without using sizeof(int) */
+>>    29 |     data = (int *)malloc(10);
+      30 |     if (data == NULL) {exit(-1);}
+      31 |     CWE122_Heap_Based_Buffer_Overflow__CWE131_loop_64b_badSink(&data);
+      32 | }
+
+[LABEL 1 | bad_function_cwe_match | family CWE416_Use_After_Free__new_delete_array_class]
+== juliet_cwe416-00032 | cpp/use-after-free | CWE [416] | CWE416_Use_After_Free__new_delete_array_class_06.cpp:54
+   Memory may have been previously freed by [delete\[\]](1).
+   function: bad [32-57]  context_ok=True
+      32 | void bad()
+      33 | {
+      34 |     TwoIntsClass * data;
+      35 |     /* Initialize data */
+      36 |     data = NULL;
+      37 |     if(STATIC_CONST_FIVE==5)
+      38 |     {
+      39 |         data = new TwoIntsClass[100];
+      40 |         {
+      41 |             size_t i;
+      42 |             for(i = 0; i < 100; i++)
+      43 |             {
+      44 |                 data[i].intOne = 1;
+      45 |                 data[i].intTwo = 2;
+      46 |             }
+      47 |         }
+      48 |         /* POTENTIAL FLAW: Delete data in the source - the bad sink attempts to use data */
+>>    49 |         delete [] data;
+      50 |     }
+      51 |     if(STATIC_CONST_FIVE==5)
+      52 |     {
+      53 |         /* POTENTIAL FLAW: Use of data that may have been deleted */
+>>    54 |         printIntLine(data[0].intOne);
+      55 |         /* POTENTIAL INCIDENTAL - Possible memory leak here if data was not deleted */
+      56 |     }
+      57 | }
+
+[LABEL 1 | bad_function_cwe_match | family CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy]
+== juliet_cwe121_s01-00008 | cpp/very-likely-overrunning-write | CWE [120, 787, 805] | CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_09.c:43
+   This 'call to strcpy' operation requires 11 bytes but the destination is only 10 bytes.
+   function: CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_09_bad [28-46]  context_ok=True
+      28 | void CWE121_Stack_Based_Buffer_Overflow__CWE193_char_alloca_cpy_09_bad()
+      29 | {
+      30 |     char * data;
+      31 |     char * dataBadBuffer = (char *)ALLOCA((10)*sizeof(char));
+      32 |     char * dataGoodBuffer = (char *)ALLOCA((10+1)*sizeof(char));
+      33 |     if(GLOBAL_CONST_TRUE)
+      34 |     {
+      35 |         /* FLAW: Set a pointer to a buffer that does not leave room for a NULL terminator when performing
+      36 |          * string copies in the sinks  */
+      37 |         data = dataBadBuffer;
+      38 |         data[0] = '\0'; /* null terminate */
+      39 |     }
+      40 |     {
+      41 |         char source[10+1] = SRC_STRING;
+      42 |         /* POTENTIAL FLAW: data may not have enough space to hold source */
+>>    43 |         strcpy(data, source);
+      44 |         printLine(data);
+      45 |     }
+      46 | }
+   def SRC_STRING: #define SRC_STRING "AAAAAAAAAA"
+   def ALLOCA: #define ALLOCA _alloca
+
+[LABEL 1 | bad_function_cwe_match | family CWE476_NULL_Pointer_Dereference__null_check_after_deref]
+== juliet_cwe476-00289 | cpp/inconsistent-nullness-testing | CWE [476] | CWE476_NULL_Pointer_Dereference__null_check_after_deref_12.c:28
+   This dereference is not guarded by a non-null check, whereas other dereferences are guarded.
+   function: CWE476_NULL_Pointer_Dereference__null_check_after_deref_12_bad [20-49]  context_ok=True
+      20 | void CWE476_NULL_Pointer_Dereference__null_check_after_deref_12_bad()
+      21 | {
+      22 |     if(globalReturnsTrueOrFalse())
+      23 |     {
+      24 |         {
+      25 |             int *intPointer = NULL;
+      26 |             intPointer = (int *)malloc(sizeof(int));
+      27 |             *intPointer = 5;
+>>    28 |             printIntLine(*intPointer);
+      29 |             /* FLAW: Check for NULL after dereferencing the pointer. This NULL check is unnecessary. */
+      30 |             if (intPointer != NULL)
+      31 |             {
+      32 |                 *intPointer = 10;
+      33 |             }
+      34 |             printIntLine(*intPointer);
+      35 |         }
+      36 |     }
+      37 |     else
+      38 |     {
+      39 |         {
+      40 |             int *intPointer = NULL;
+      41 |             intPointer = (int *)malloc(sizeof(int));
+      42 |             *intPointer = 5;
+      43 |             printIntLine(*intPointer);
+      44 |             /* FIX: Don't check for NULL since we wouldn't reach this line if the pointer was NULL */
+      45 |             *intPointer = 10;
+      46 |             printIntLine(*intPointer);
+      47 |         }
+      48 |     }
+      49 | }
+
+[LABEL 1 | bad_function_cwe_match | family CWE122_Heap_Based_Buffer_Overflow__CWE131_memcpy]
+== juliet_cwe122_s05-00086 | cpp/suspicious-allocation-size | CWE [122, 131] | CWE122_Heap_Based_Buffer_Overflow__CWE131_memcpy_73a.cpp:36
+   Allocated memory (10 bytes) is not a multiple of the size of 'int' (4 bytes).
+   function: bad [30-43]  context_ok=True
+      30 | void bad()
+      31 | {
+      32 |     int * data;
+      33 |     list<int *> dataList;
+      34 |     data = NULL;
+      35 |     /* FLAW: Allocate memory without using sizeof(int) */
+>>    36 |     data = (int *)malloc(10);
+      37 |     if (data == NULL) {exit(-1);}
+      38 |     /* Put data in a list */
+      39 |     dataList.push_back(data);
+      40 |     dataList.push_back(data);
+      41 |     dataList.push_back(data);
+      42 |     badSink(dataList);
+      43 | }
+
+[LABEL 0 | good_function_cwe_match | family CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_ncpy]
+== juliet_cwe121_s06-00151 | cpp/bad-strncpy-size | CWE [119, 251, 676] | CWE121_Stack_Based_Buffer_Overflow__CWE806_char_declare_ncpy_15.c:101
+   Potentially unsafe call to strncpy; third argument should be size of destination.
+   function: goodG2B2 [81-105]  context_ok=True
+      81 | static void goodG2B2()
+      82 | {
+      83 |     char * data;
+      84 |     char dataBuffer[100];
+      85 |     data = dataBuffer;
+      86 |     switch(6)
+      87 |     {
+      88 |     case 6:
+      89 |         /* FIX: Initialize data as a small buffer that as small or smaller than the small buffer used in the sink */
+      90 |         memset(data, 'A', 50-1); /* fill with 'A's */
+      91 |         data[50-1] = '\0'; /* null terminate */
+      92 |         break;
+      93 |     default:
+      94 |         /* INCIDENTAL: CWE 561 Dead Code, the code below will never run */
+      95 |         printLine("Benign, fixed string");
+      96 |         break;
+      97 |     }
+      98 |     {
+      99 |         char dest[50] = "";
+     100 |         /* POTENTIAL FLAW: Possible buffer overflow if data is larger than dest */
+>>   101 |         strncpy(dest, data, strlen(data));
+     102 |         dest[50-1] = '\0'; /* Ensure the destination buffer is null terminated */
+     103 |         printLine(data);
+     104 |     }
+     105 | }
+
+[LABEL 1 | bad_function_cwe_match | family CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_declare_memmove]
+== juliet_cwe121_s05-00048 | cpp/overflow-buffer | CWE [119, 121, 122, 126] | CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_declare_memmove_14.c:44
+   This 'memmove' operation accesses 800 bytes but the [destination buffer](1) is only 400 bytes.
+   function: CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_declare_memmove_14_bad [21-47]  context_ok=True
+      21 | void CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_declare_memmove_14_bad()
+      22 | {
+      23 |     twoIntsStruct * data;
+      24 |     twoIntsStruct dataBadBuffer[50];
+      25 |     twoIntsStruct dataGoodBuffer[100];
+      26 |     if(globalFive==5)
+      27 |     {
+      28 |         /* FLAW: Set a pointer to a "small" buffer. This buffer will be used in the sinks as a destination
+      29 |          * buffer in various memory copying functions using a "large" source buffer. */
+      30 |         data = dataBadBuffer;
+      31 |     }
+      32 |     {
+      33 |         twoIntsStruct source[100];
+      34 |         {
+      35 |             size_t i;
+      36 |             /* Initialize array */
+      37 |             for (i = 0; i < 100; i++)
+      38 |             {
+      39 |                 source[i].intOne = 0;
+      40 |                 source[i].intTwo = 0;
+      41 |             }
+      42 |         }
+      43 |         /* POTENTIAL FLAW: Possible buffer overflow if data < 100 */
+>>    44 |         memmove(data, source, 100*sizeof(twoIntsStruct));
+      45 |         printStructLine(&data[0]);
+      46 |     }
+      47 | }
+   def twoIntsStruct: } twoIntsStruct;
+
+[LABEL 1 | bad_function_cwe_match | family CWE122_Heap_Based_Buffer_Overflow__c_src_char_cat]
+== juliet_cwe122_s10-00072 | cpp/unsafe-strcat | CWE [120, 251, 676] | CWE122_Heap_Based_Buffer_Overflow__c_src_char_cat_45.c:32
+   Always check the size of the source buffer when using strcat.
+   function: badSink [26-36]  context_ok=True
+      26 | static void badSink()
+      27 | {
+      28 |     char * data = CWE122_Heap_Based_Buffer_Overflow__c_src_char_cat_45_badData;
+      29 |     {
+      30 |         char dest[50] = "";
+      31 |         /* POTENTIAL FLAW: Possible buffer overflow if data is larger than sizeof(dest)-strlen(dest)*/
+>>    32 |         strcat(dest, data);
+      33 |         printLine(data);
+      34 |         free(data);
+      35 |     }
+      36 | }
+
+[LABEL 1 | bad_function_cwe_match | family CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_ncat]
+== juliet_cwe121_s03-00068 | cpp/badly-bounded-write | CWE [120, 787, 805] | CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_ncat_16.c:41
+   This 'call to strncat' operation is limited to 100 bytes but the destination is only 50 bytes.
+   function: CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_ncat_16_bad [23-44]  context_ok=True
+      23 | void CWE121_Stack_Based_Buffer_Overflow__CWE805_char_declare_ncat_16_bad()
+      24 | {
+      25 |     char * data;
+      26 |     char dataBadBuffer[50];
+      27 |     char dataGoodBuffer[100];
+      28 |     while(1)
+      29 |     {
+      30 |         /* FLAW: Set a pointer to a "small" buffer. This buffer will be used in the sinks as a destination
+      31 |          * buffer in various memory copying functions using a "large" source buffer. */
+      32 |         data = dataBadBuffer;
+      33 |         data[0] = '\0'; /* null terminate */
+      34 |         break;
+      35 |     }
+      36 |     {
+      37 |         char source[100];
+      38 |         memset(source, 'C', 100-1); /* fill with 'C's */
+      39 |         source[100-1] = '\0'; /* null terminate */
+      40 |         /* POTENTIAL FLAW: Possible buffer overflow if the sizeof(data)-strlen(data) is less than the length of source */
+>>    41 |         strncat(data, source, 100);
+      42 |         printLine(data);
+      43 |     }
+      44 | }
+
+[LABEL 1 | bad_function_cwe_match | family CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cat]
+== juliet_cwe121_s08-00147 | cpp/unsafe-strcat | CWE [120, 251, 676] | CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cat_13.c:37
+   Always check the size of the source buffer when using strcat.
+   function: CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cat_13_bad [23-40]  context_ok=True
+      23 | void CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cat_13_bad()
+      24 | {
+      25 |     char * data;
+      26 |     char dataBuffer[100];
+      27 |     data = dataBuffer;
+      28 |     if(GLOBAL_CONST_FIVE==5)
+      29 |     {
+      30 |         /* FLAW: Initialize data as a large buffer that is larger than the small buffer used in the sink */
+      31 |         memset(data, 'A', 100-1); /* fill with 'A's */
+      32 |         data[100-1] = '\0'; /* null terminate */
+      33 |     }
+      34 |     {
+      35 |         char dest[50] = "";
+      36 |         /* POTENTIAL FLAW: Possible buffer overflow if data is larger than sizeof(dest)-strlen(dest)*/
+>>    37 |         strcat(dest, data);
+      38 |         printLine(data);
+      39 |     }
+      40 | }
+
+[LABEL 1 | bad_function_cwe_match | family CWE121_Stack_Based_Buffer_Overflow__CWE131_memmove]
+== juliet_cwe121_s01-00125 | cpp/suspicious-allocation-size | CWE [122, 131] | CWE121_Stack_Based_Buffer_Overflow__CWE131_memmove_53a.c:29
+   Allocated memory (10 bytes) is not a multiple of the size of 'int' (4 bytes).
+   function: CWE121_Stack_Based_Buffer_Overflow__CWE131_memmove_53_bad [24-31]  context_ok=True
+      24 | void CWE121_Stack_Based_Buffer_Overflow__CWE131_memmove_53_bad()
+      25 | {
+      26 |     int * data;
+      27 |     data = NULL;
+      28 |     /* FLAW: Allocate memory without using sizeof(int) */
+>>    29 |     data = (int *)ALLOCA(10);
+      30 |     CWE121_Stack_Based_Buffer_Overflow__CWE131_memmove_53b_badSink(data);
+      31 | }
+   def ALLOCA: #define ALLOCA _alloca
+
+[LABEL 1 | bad_function_cwe_match | family CWE121_Stack_Based_Buffer_Overflow__CWE131_memcpy]
+== juliet_cwe121_s01-00091 | cpp/suspicious-allocation-size | CWE [122, 131] | CWE121_Stack_Based_Buffer_Overflow__CWE131_memcpy_67a.c:35
+   Allocated memory (10 bytes) is not a multiple of the size of 'int' (4 bytes).
+   function: CWE121_Stack_Based_Buffer_Overflow__CWE131_memcpy_67_bad [29-38]  context_ok=True
+      29 | void CWE121_Stack_Based_Buffer_Overflow__CWE131_memcpy_67_bad()
+      30 | {
+      31 |     int * data;
+      32 |     CWE121_Stack_Based_Buffer_Overflow__CWE131_memcpy_67_structType myStruct;
+      33 |     data = NULL;
+      34 |     /* FLAW: Allocate memory without using sizeof(int) */
+>>    35 |     data = (int *)ALLOCA(10);
+      36 |     myStruct.structFirst = data;
+      37 |     CWE121_Stack_Based_Buffer_Overflow__CWE131_memcpy_67b_badSink(myStruct);
+      38 | }
+   def CWE121_Stack_Based_Buffer_Overflow__CWE131_memcpy_67_structType: } CWE121_Stack_Based_Buffer_Overflow__CWE131_memcpy_67_structType;
+   def ALLOCA: #define ALLOCA _alloca
+
+[LABEL 1 | bad_function_cwe_match | family CWE121_Stack_Based_Buffer_Overflow__CWE131_memmove]
+== juliet_cwe121_s01-00104 | cpp/suspicious-allocation-size | CWE [122, 131] | CWE121_Stack_Based_Buffer_Overflow__CWE131_memmove_07.c:34
+   Allocated memory (10 bytes) is not a multiple of the size of 'int' (4 bytes).
+   function: CWE121_Stack_Based_Buffer_Overflow__CWE131_memmove_07_bad [27-42]  context_ok=True
+      27 | void CWE121_Stack_Based_Buffer_Overflow__CWE131_memmove_07_bad()
+      28 | {
+      29 |     int * data;
+      30 |     data = NULL;
+      31 |     if(staticFive==5)
+      32 |     {
+      33 |         /* FLAW: Allocate memory without using sizeof(int) */
+>>    34 |         data = (int *)ALLOCA(10);
+      35 |     }
+      36 |     {
+      37 |         int source[10] = {0};
+      38 |         /* POTENTIAL FLAW: Possible buffer overflow if data was not allocated correctly in the source */
+      39 |         memmove(data, source, 10*sizeof(int));
+      40 |         printIntLine(data[0]);
+      41 |     }
+      42 | }
+   def ALLOCA: #define ALLOCA _alloca
+
+[LABEL 1 | bad_function_cwe_match | family CWE476_NULL_Pointer_Dereference__deref_after_check]
+== juliet_cwe476-00099 | cpp/missing-null-test | CWE [476] | CWE476_NULL_Pointer_Dereference__deref_after_check_12.c:29
+   Value may be null; it should be checked before dereferencing.
+   function: CWE476_NULL_Pointer_Dereference__deref_after_check_12_bad [20-44]  context_ok=True
+      20 | void CWE476_NULL_Pointer_Dereference__deref_after_check_12_bad()
+      21 | {
+      22 |     if(globalReturnsTrueOrFalse())
+      23 |     {
+      24 |         {
+      25 |             /* FLAW: Check for NULL, but still dereference the pointer */
+      26 |             int *intPointer = NULL;
+      27 |             if (intPointer == NULL)
+      28 |             {
+>>    29 |                 printIntLine(*intPointer);
+      30 |             }
+      31 |         }
+      32 |     }
+      33 |     else
+      34 |     {
+      35 |         {
+      36 |             /* FIX: Check for NULL and do not dereference the pointer if it is NULL */
+      37 |             int *intPointer = NULL;
+      38 |             if (intPointer == NULL)
+      39 |             {
+      40 |                 printLine("pointer is NULL");
+      41 |             }
+      42 |         }
+      43 |     }
+      44 | }
+
+[LABEL 1 | bad_function_cwe_match | family CWE122_Heap_Based_Buffer_Overflow__c_CWE805_int_memcpy]
+== juliet_cwe122_s08-00031 | cpp/overflow-buffer | CWE [119, 121, 122, 126] | CWE122_Heap_Based_Buffer_Overflow__c_CWE805_int_memcpy_31.c:34
+   This 'memcpy' operation accesses 400 bytes but the [destination buffer](1) is only 200 bytes.
+   function: CWE122_Heap_Based_Buffer_Overflow__c_CWE805_int_memcpy_31_bad [21-39]  context_ok=True
+      21 | void CWE122_Heap_Based_Buffer_Overflow__c_CWE805_int_memcpy_31_bad()
+      22 | {
+      23 |     int * data;
+      24 |     data = NULL;
+      25 |     /* FLAW: Allocate and point data to a small buffer that is smaller than the large buffer used in the sinks */
+      26 |     data = (int *)malloc(50*sizeof(int));
+      27 |     if (data == NULL) {exit(-1);}
+      28 |     {
+      29 |         int * dataCopy = data;
+      30 |         int * data = dataCopy;
+      31 |         {
+      32 |             int source[100] = {0}; /* fill with 0's */
+      33 |             /* POTENTIAL FLAW: Possible buffer overflow if data < 100 */
+>>    34 |             memcpy(data, source, 100*sizeof(int));
+      35 |             printIntLine(data[0]);
+      36 |             free(data);
+      37 |         }
+      38 |     }
+      39 | }
