@@ -55,4 +55,4 @@ Metric definitions: docs/METRICS.md.
 ## 6. Clean-clone test record
 | Date | Commit | Same numbers? | Notes |
 |---|---|---|---|
-| | | | |
+| 14 Dec 2026 | 00339da | yes: all 5 results files identical (commit hashes ignored) | fresh clone, venv and CodeQL databases rebuilt in ~/db_cc; T-13 passed |
