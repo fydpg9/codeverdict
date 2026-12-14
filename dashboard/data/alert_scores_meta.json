@@ -1,0 +1,23 @@
+{
+  "commit": "e7f2c58",
+  "created": "2026-12-14 16:12",
+  "model": "data/processed/models/classical_v1.joblib",
+  "verifier": "rf",
+  "rows": 2862,
+  "per_split": {
+    "train": 1814,
+    "test": 528,
+    "validation": 520
+  },
+  "columns_used": {
+    "alert_id": "alert_id",
+    "cwe": "juliet_cwe",
+    "rule": "rule",
+    "file": "file",
+    "line": "line",
+    "message": null,
+    "family": "family",
+    "context": null,
+    "context_start": "function_start"
+  }
+}

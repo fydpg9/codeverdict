@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "version": "v0.1",
+    "commit": "00339da",
+    "dataset": "Juliet C/C++ 1.3",
+    "codeql": "CodeQL 2.27.6",
+    "seed": 42,
+    "sources": "results/baseline_v1.md, results/calibration_raw.json and the other committed result files"
+  },
+  "pipeline": {
+    "alerts_parsed": 3190,
+    "alerts_labelled": 2862,
+    "alerts_real": 2118,
+    "alerts_false": 744,
+    "alerts_left_out": 328,
+    "families": 184,
+    "test_families": 35,
+    "test_alerts": 528,
+    "tests_total": 41,
+    "tests_passed": 41,
+    "test_runtime_s": 3
+  },
+  "classes": [
+    {"cwe": "CWE-121", "name": "Stack buffer overflow", "real": 1025, "false": 346, "left_out": 37},
+    {"cwe": "CWE-122", "name": "Heap buffer overflow", "real": 719, "false": 366, "left_out": 237},
+    {"cwe": "CWE-416", "name": "Use after free", "real": 105, "false": 0, "left_out": 54},
+    {"cwe": "CWE-476", "name": "NULL pointer dereference", "real": 269, "false": 32, "left_out": 0}
+  ],
+  "splits": [
+    {"cwe": "CWE-121", "train_false": 234, "train_real": 584, "val_false": 61, "val_real": 136, "test_false": 51, "test_real": 305},
+    {"cwe": "CWE-122", "train_false": 244, "train_real": 460, "val_false": 61, "val_real": 189, "test_false": 61, "test_real": 70},
+    {"cwe": "CWE-416", "train_false": 0, "train_real": 63, "val_false": 0, "val_real": 28, "test_false": 0, "test_real": 14},
+    {"cwe": "CWE-476", "train_false": 32, "train_real": 197, "val_false": 0, "val_real": 45, "test_false": 0, "test_real": 27}
+  ],
+  "hand_check": {"sample": 30, "correct": 29, "debatable": 1, "wrong": 0, "real": 26, "false": 4, "seed": 1},
+  "system_a": [
+    {"cwe": "CWE-121", "families": 14, "real": 305, "false": 51, "precision": 0.857, "bad_found": 244, "bad_total": 922, "func_recall": 0.265, "case_recall": 0.418},
+    {"cwe": "CWE-122", "families": 16, "real": 70, "false": 61, "precision": 0.534, "bad_found": 70, "bad_total": 1280, "func_recall": 0.055, "case_recall": 0.091},
+    {"cwe": "CWE-416", "families": 4, "real": 14, "false": 0, "precision": 1.000, "bad_found": 14, "bad_total": 114, "func_recall": 0.123, "case_recall": 0.167},
+    {"cwe": "CWE-476", "families": 1, "real": 27, "false": 0, "precision": 1.000, "bad_found": 26, "bad_total": 66, "func_recall": 0.394, "case_recall": 0.619},
+    {"cwe": "All classes", "families": 35, "real": 416, "false": 112, "precision": 0.788, "bad_found": 354, "bad_total": 2382, "func_recall": 0.149, "case_recall": 0.240}
+  ],
+  "systems": [
+    {"system": "A", "name": "CodeQL alone", "kept": 528, "real_kept": 416, "false_kept": 112, "precision": 0.7879, "func_recall": 0.1486, "case_recall": 0.2395},
+    {"system": "C", "name": "CodeQL + classical verifier (raw score at least 0.5)", "kept": 323, "real_kept": 323, "false_kept": 0, "precision": 1.0, "func_recall": 0.1167, "case_recall": 0.1881}
+  ],
+  "model_selection": [
+    {"model": "Logistic regression", "precision": 1.000, "recall": 0.726, "f1": 0.841, "auroc": 0.891, "selected": false},
+    {"model": "Random forest (300 trees)", "precision": 0.974, "recall": 0.756, "f1": 0.852, "auroc": 0.900, "selected": true}
+  ],
+  "verifier_test": {"precision": 1.000, "recall": 0.776, "f1": 0.874, "auroc": 0.904, "threshold": 0.5},
+  "feature_importance": [
+    {"feature": "msg_len", "meaning": "Length of the CodeQL message", "importance": 0.184, "describes": "rule"},
+    {"feature": "n_cwe_tags", "meaning": "Number of CWE tags of the rule", "importance": 0.134, "describes": "rule"},
+    {"feature": "alert_pos", "meaning": "Position of the alert in the function", "importance": 0.079, "describes": "code"},
+    {"feature": "rule = overflow-buffer", "meaning": "Alert comes from the overflow-buffer rule", "importance": 0.074, "describes": "rule"},
+    {"feature": "security_severity", "meaning": "Security severity of the rule", "importance": 0.072, "describes": "rule"}
+  ],
+  "per_rule": {
+    "noisy_rule": "cpp/bad-strncpy-size",
+    "noisy_real": 101,
+    "noisy_false": 112,
+    "other_rules": 8,
+    "other_real": 315,
+    "other_false": 0,
+    "rule_filter_real_kept": 315,
+    "verifier_real_kept": 323
+  },
+  "calibration": {
+    "validation": {"alerts": 520, "ece": 0.086, "brier": 0.115, "share_099": 0.47,
+      "bins": [[24, 0.086, 0.000], [10, 0.159, 0.300], [77, 0.274, 0.493], [66, 0.329, 0.606], [34, 0.433, 0.471], [12, 0.588, 0.500], [4, 0.634, 1.0], [4, 0.710, 0.500], [289, 0.996, 1.0]]},
+    "test": {"alerts": 528, "ece": 0.076, "brier": 0.105, "share_099": 0.48,
+      "bins": [[17, 0.189, 0.059], [84, 0.270, 0.476], [92, 0.347, 0.500], [12, 0.420, 0.500], [4, 0.529, 1.0], [1, 0.624, 1.0], [3, 0.739, 1.0], [1, 0.884, 1.0], [314, 0.992, 1.0]]}
+  },
+  "demo_run": {"sarif": "CWE-476", "alerts": 301, "seconds": 20.5, "keep": 269, "dismiss": 32, "review": 0},
+  "tests": [
+    ["T-01", "Parser returns rule, CWE numbers, file, lines and trace from a small SARIF", "Unit", "analyzer/sarif_parser", "Pass"],
+    ["T-02", "Parser handles an alert without a code flow and an empty result list", "Unit", "analyzer/sarif_parser", "Pass"],
+    ["T-03", "Context extractor returns the correct enclosing function for known lines", "Unit", "context/extractor", "Pass"],
+    ["T-04", "Labeller: bad function with matching CWE is real, good function is false", "Unit", "data/juliet_labeller", "Pass"],
+    ["T-05", "Masked context contains no bad, good, flaw or fix in any case", "Unit", "data/masking", "Pass"],
+    ["T-06", "Splits have no family overlap and are reproducible with the same seed", "Unit", "data/splits", "Pass"],
+    ["T-07", "PrimeVul loader keeps splits as released and gives statistics", "Unit", "data/primevul_prep", "Pass"],
+    ["T-08", "Classical verifier returns a score between 0 and 1 and is deterministic", "Unit", "verifiers/classical", "Pass"],
+    ["T-09", "Verifier failure sends the alert to human review, never dismiss", "Unit", "report/builder, pipeline", "Pass"],
+    ["T-10", "ECE and Brier score of worked examples equal 0.108 and 0.295", "Unit", "calibration/metrics", "Pass"],
+    ["T-11", "CLI on a small SARIF writes alerts.json; alert outside a function goes to review", "Integration", "cli", "Pass"],
+    ["T-12", "HTML report contains every alert and its decision", "Integration", "report/builder", "Pass"],
+    ["T-13", "Clean clone reproduces all baseline numbers", "System", "experiments", "Pass (14 Dec 2026)"]
+  ],
+  "clean_clone": {"date": "14 Dec 2026", "commit": "00339da", "databases_rebuilt": 22, "files_checked": 5, "files_identical": 5,
+    "files": ["System A", "System C", "Classical verifier", "Baseline table", "Calibration check"]},
+  "objectives": [
+    ["1. Literature review and gap", "Done", "Completed for this stage; search repeated before the thesis"],
+    ["2. CodeQL pipeline with SARIF parsing and context", "Done", "Completed on Juliet; reused unchanged on real projects"],
+    ["3. Labelled Juliet, PrimeVul and real alerts", "Partial", "Juliet done (2,862 alerts); PrimeVul loader ready; real alerts planned"],
+    ["4. Verifier at three levels", "Partial", "Level 1 built and measured; CodeBERT and LLM planned"],
+    ["5. Discovery scanner", "Planned", "FYDP II"],
+    ["6. Confidence quality and calibration", "Partial", "Raw confidence measured; calibration planned"],
+    ["7. Triage, ranking and explanations", "Partial", "Fixed threshold with fail-safe built; triage, ranking and explanations planned"],
+    ["8. Four systems, prototype and thesis", "Partial", "Systems A and C measured; CLI prototype working; B, D and thesis planned"]
+  ],
+  "fydp2_plan": [
+    [1, "Real-alert set: about 10 C/C++ projects with CVEs, about 200 alerts labelled in pairs, Cohen's kappa", "Real-alert set"],
+    [2, "CodeBERT and Qwen2.5-Coder 7B verifiers compared with the classical verifier", "Main verifier chosen on evidence"],
+    [3, "Three confidence signals; temperature, Platt and isotonic calibration; shift experiments", "Calibration results"],
+    [4, "Three-way triage with T_dismiss for at least 90% retention, T_keep, severity ranking, audit log", "Triage engine"],
+    [5, "Explanations with automatic line check; 40 explanations rated blind by two raters", "Checked explanations"],
+    [6, "Discovery scanner fine-tuned on PrimeVul", "Recall gain and precision cost"],
+    [7, "Systems A, B, C and D compared on Juliet; real alerts with bootstrap intervals", "Main comparison"],
+    [8, "Report generator, FastAPI service and full dashboard", "Prototype version 2"],
+    [9, "Fault injection, error analysis, code freeze, final reruns", "Frozen, reproducible results"]
+  ]
+}
