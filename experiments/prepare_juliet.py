@@ -37,6 +37,9 @@ def main(argv=None):
     ap.add_argument("--out", default="data/processed/juliet_alerts_v1.jsonl")
     args = ap.parse_args(argv)
     cwe_map = load_cwe_map(args.cwe_map)
+    if not list(Path(args.sarif_dir).glob("juliet_*.sarif")):
+        raise SystemExit(f"No SARIF files in {args.sarif_dir}: run experiments/analyze_system_a.sh "
+                         "first and wait until it prints ALL DONE.")
     recs = []
     for sarif in sorted(Path(args.sarif_dir).glob("juliet_*.sarif")):
         root = src_root(args.testcases, sarif.stem)
