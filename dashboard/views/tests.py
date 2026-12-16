@@ -28,7 +28,7 @@ def run_pytest() -> None:
 
 def render():
     s = load_summary()
-    p, cc, demo = s["pipeline"], s["clean_clone"], s["demo_run"]
+    p, cc = s["pipeline"], s["clean_clone"]
 
     ui.page_header("Quality · Tests", "Tests & reproducibility",
                    "Every module is written together with its tests, and every reported number is produced by a script "
@@ -82,13 +82,3 @@ def render():
                      "Full chain run following REPRODUCE.md"]
             ui.html('<div class="cv-small" style="line-height:1.9">' + "<br>".join(f"✓ {x}" for x in steps) + "</div>")
             ui.table(["Result file", "Identical"], [[ui.esc(f), "✓"] for f in cc["files"]], right=(1,))
-        with ui.panel("ts_demo"):
-            ui.ptitle("Prototype run", "codeverdict scan")
-            ui.kpis([("Alerts scored", f"{demo['alerts']}", f"{demo['sarif']} SARIF", None),
-                     ("Time", f"{demo['seconds']} s", "", None)], cols=2)
-            ui.html('<div style="height:.6rem"></div>')
-            ui.kpis([("Keep", f"{demo['keep']}", "", "primary"), ("Dismiss", f"{demo['dismiss']}", "", "real"),
-                     ("Review", f"{demo['review']}", "", "planned")], cols=3)
-            ui.html('<div class="cv-small" style="margin-top:.6rem">This run includes training-split alerts, so it shows '
-                    'how the tool works; measured performance is reported on the test split only. Open its output under '
-                    '<b>Alert reports</b>.</div>')

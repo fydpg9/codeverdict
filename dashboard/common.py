@@ -164,7 +164,7 @@ def _load_all(watch):
             out[name] = {"alerts": sp["n"], "ece": sp["ece"], "brier": sp["brier"],
                          "share_099": sp.get("share_scores_ge_0.99"), "bins": bins}
         s["calibration"].update(out)
-    note("Confidence quality", RESULT_FILES["calibration"], cal, bool(cal))
+    note("Calibration", RESULT_FILES["calibration"], cal, bool(cal))
 
     scores, err = _read_scores()
     meta = _read_json(SCORES_META) or {}

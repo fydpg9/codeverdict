@@ -64,18 +64,3 @@ def render():
         if choice in ("416", "476"):
             ui.html('<div class="cv-small">CWE-416 has no false alerts; the CWE-476 false alerts come from too few '
                     'families to reach validation and test without leakage, so they stay in training.</div>')
-
-    h = s["hand_check"]
-    with ui.panel("leakage"):
-        ui.ptitle("How leakage is prevented")
-        items = [
-            ("1 · Masking", "Comments are removed and every identifier containing <code>bad</code>, <code>good</code>, "
-             "<code>flaw</code> or <code>fix</code> is renamed (masked_1, masked_2…). An automatic check finds <b>zero</b> left."),
-            ("2 · Family splits", f"Splits are made by whole test-case family: <b>{p['families']} families</b>, 60/20/20, "
-             "and no family appears in two splits."),
-            ("3 · Hand check", f"{h['sample']} random labels checked by hand: <b>{h['correct']} correct</b>, "
-             f"{h['debatable']} debatable, {h['wrong']} wrong."),
-        ]
-        ui.html('<div class="cv-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">' + "".join(
-            f'<div class="cv-info" style="background:transparent"><b style="margin-top:0">{t}</b><span>{d}</span></div>'
-            for t, d in items) + "</div>")

@@ -6,6 +6,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 import report_reader as rp
+from pdf_report import build_pdf
 import ui
 from common import ROOT
 
@@ -78,6 +79,29 @@ def render():
     if meta:
         ui.html('<div class="cv-chips">' + "".join(
             f'<span class="cv-chip">{ui.esc(k)}: {ui.esc(v)}</span>' for k, v in list(meta.items())[:8]) + "</div>")
+
+    base = (name.replace("\\", "/").strip("./").replace("/", "_") or "codeverdict") + "_report"
+    if not html_text:
+        cols = [c for c in ("alert_id", "decision", "score", "cwe", "rule", "file", "line", "function", "message")
+                if c in df.columns]
+        html_text = ("<html><head><meta charset='utf-8'><title>CodeVerdict scan report</title><style>"
+                     "body{font-family:Arial,sans-serif;margin:24px}table{border-collapse:collapse}"
+                     "td,th{border:1px solid #999;padding:4px 8px;font-size:13px}</style></head><body>"
+                     f"<h2>CodeVerdict scan report</h2><p>{ui.esc(name)}: {len(df)} alerts</p>"
+                     + df[cols].to_html(index=False, na_rep="") + "</body></html>")
+    with ui.panel("rp_download"):
+        ui.ptitle("Download this report", "PDF, HTML or the original alerts.json from codeverdict scan")
+        d = st.columns(3)
+        try:
+            d[0].download_button("Download PDF", build_pdf(df, name, meta), file_name=f"{base}.pdf",
+                                 mime="application/pdf", icon=":material/picture_as_pdf:", type="primary",
+                                 use_container_width=True, key="dl_pdf")
+        except Exception as e:  # never break the page over the PDF
+            d[0].warning(f"PDF could not be built: {e}")
+        d[1].download_button("Download HTML", html_text, file_name=f"{base}.html", mime="text/html",
+                             icon=":material/html:", use_container_width=True, key="dl_html")
+        d[2].download_button("Download JSON", json_bytes, file_name=f"{base}.json", mime="application/json",
+                             icon=":material/data_object:", use_container_width=True, key="dl_json")
 
     tabs = st.tabs(["Alerts", "Summary", "HTML report", "Raw JSON"])
 

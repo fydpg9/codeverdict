@@ -17,7 +17,6 @@ def render():
         ("Objectives done", f"{n['Done']} of {len(obj)}", "", "success"),
         ("In progress", f"{n['Partial']} of {len(obj)}", "", "planned"),
         ("Not started", f"{n['Planned']} of {len(obj)}", "", None),
-        ("Experiments complete", "Jan 2027", "thesis Feb to May 2027", None),
     ])
 
     left, right = st.columns([1.15, 1], gap="medium")

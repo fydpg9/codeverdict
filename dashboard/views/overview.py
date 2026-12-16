@@ -1,21 +1,13 @@
 import ui
-from common import load_summary, underconfident
+from common import load_summary
 
 
 def render():
     s = load_summary()
     p = s["pipeline"]
-    a, c = s["systems"][0], s["systems"][1]
 
-    ui.page_header(
-        "CodeVerdict · Overview",
-        "AI Assisted Verification and Explanation of Software Security Findings",
-        "Static analysis tools like CodeQL find security weaknesses in C/C++ code, but many alerts are false alarms. "
-        "Recent AI filters remove false alarms but also silently drop real bugs, and none of them checks whether their "
-        "confidence can be trusted. CodeVerdict runs CodeQL, checks each alert with a verifier model, will calibrate the "
-        "verifier's confidence, and will use a three-way triage (keep / human review / dismiss) that keeps at least 90% "
-        "of real bugs out of automatic dismissal. This dashboard shows the measured results of v0.1, weaknesses included.",
-    )
+    ui.page_header("CodeVerdict · Overview",
+                   "AI Assisted Verification and Explanation of Software Security Findings")
 
     ui.kpis([
         ("Alerts parsed", f"{p['alerts_parsed']:,}", "CodeQL SARIF output", None),
@@ -53,21 +45,3 @@ def render():
             f'<div class="cv-sys{" planned" if pl else ""}"><div class="cv-sys-top"><span class="cv-sys-letter">{k}</span>'
             f'{ui.badge_html("planned" if pl else "measured")}</div><b>{ui.esc(t)}</b><span>{ui.esc(d)}</span></div>'
             for k, t, d, pl in cards) + "</div>")
-
-    with ui.panel("findings"):
-        ui.ptitle("Key findings (measured, Juliet test split)")
-        u = underconfident(s["calibration"]["test"]["bins"])
-        honest = (f"{u['n']} alerts scored {u['lo']:.2f} to {u['hi']:.2f} were {u['share']:.0%} real, far above what "
-                  "their scores suggest." if u else "See Confidence quality.")
-        lost = a["real_kept"] - c["real_kept"]
-        items = [
-            ("ⓘ", "CodeQL is precise but misses most bugs",
-             f"Precision {a['precision']:.3f}, yet it finds only {a['func_recall']:.1%} of vulnerable functions."),
-            ("⚠", "The verifier filter drops real bugs",
-             f"Removes {a['false_kept'] - c['false_kept']} of {a['false_kept']} false alerts, but drops {lost} real alerts "
-             f"and keeps {c['real_kept'] / a['real_kept']:.1%} of real ones."),
-            ("◎", "Raw scores are not honest probabilities", honest),
-        ]
-        ui.html('<div class="cv-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">' + "".join(
-            f'<div class="cv-info"><span class="cv-ic">{ic}</span><b>{ui.esc(t)}</b><span>{ui.esc(d)}</span></div>'
-            for ic, t, d in items) + "</div>")

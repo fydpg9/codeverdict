@@ -9,7 +9,7 @@ st.set_page_config(page_title="CodeVerdict", page_icon="🛡️", layout="wide",
 
 from common import CAN_RESCORE, HERE, ROOT, load_scores, load_summary  # noqa: E402
 import ui  # noqa: E402
-from views import (confidence, dataset, explorer, overview, reports, roadmap, system_a,  # noqa: E402
+from views import (alerts, confidence, dataset, overview, reports, roadmap, system_a,  # noqa: E402
                    tests, verifier)
 
 PAGES = [
@@ -17,11 +17,15 @@ PAGES = [
     (dataset.render, "Dataset", ":material/table_chart:", "dataset"),
     (system_a.render, "System A: CodeQL", ":material/track_changes:", "system-a"),
     (verifier.render, "Verifier & System C", ":material/verified_user:", "verifier"),
-    (confidence.render, "Confidence quality", ":material/speed:", "confidence"),
-    (explorer.render, "Alert explorer", ":material/search:", "alerts"),
     (reports.render, "Alert reports", ":material/description:", "reports"),
-    (tests.render, "Tests & reproducibility", ":material/science:", "tests"),
     (roadmap.render, "Roadmap", ":material/map:", "roadmap"),
+]
+
+# Hidden pages: not in the sidebar, opened by address, e.g. /p1 or /alerts
+HIDDEN = [
+    (alerts.render, "Dataset alerts", ":material/code:", "alerts", "p1"),
+    (confidence.render, "Confidence quality", ":material/speed:", "confidence", "p2"),
+    (tests.render, "Tests & reproducibility", ":material/science:", "tests", "p3"),
 ]
 
 
@@ -69,8 +73,12 @@ load_scores()
 
 page_objs = [st.Page(fn, title=title, icon=icon, url_path=path, default=(i == 0))
              for i, (fn, title, icon, path) in enumerate(PAGES)]
-nav = st.navigation(page_objs, position="hidden")
-active = next((i for i, p in enumerate(page_objs) if p.title == nav.title), 0)
+hidden_objs = []
+for fn, title, icon, name, short in HIDDEN:
+    for path in (name, short):
+        hidden_objs.append((st.Page(lambda fn=fn: fn(), title=title, icon=icon, url_path=path), icon))
+nav = st.navigation(page_objs + [p for p, _ in hidden_objs], position="hidden")
+active = next((i for i, p in enumerate(page_objs) if p is nav), None)
 
 with st.sidebar:
     ui.html('<div class="cv-brand"><div class="cv-logo">&lt;/&gt;</div><div><div class="cv-brand-name">CodeVerdict</div>'
@@ -78,9 +86,13 @@ with st.sidebar:
     for i, p in enumerate(page_objs):
         with st.container(key=f"nav_{i}"):
             st.page_link(p, label=p.title, icon=PAGES[i][2])
+    if active is None:
+        with st.container(key=f"nav_{len(page_objs)}"):
+            cur = next(x for x in hidden_objs if x[0] is nav)
+            st.page_link(cur[0], label=cur[0].title, icon=cur[1])
     ui.html('<div class="cv-side-foot">AI Assisted Verification and Explanation of Software Security Findings'
             '<span class="cv-mono">Final Year Design Project</span></div>')
-ui.nav_css(active)
+ui.nav_css(len(page_objs) if active is None else active)
 
 meta = summary.get("meta", {})
 top = st.columns([7.2, 1.35, 0.5], vertical_alignment="center")
